@@ -3,7 +3,9 @@ import type { Supplier } from '../types';
 export function filterSuppliers(
   suppliers: Supplier[],
   searchQuery: string,
-  verifiedOnly: boolean
+  verifiedOnly: boolean,
+  category: string = '',
+  location: string = ''
 ): Supplier[] {
   const query = searchQuery.trim().toLowerCase();
 
@@ -20,6 +22,17 @@ export function filterSuppliers(
     const matchesVerification =
       !verifiedOnly || supplier.verified;
 
-    return matchesSearch && matchesVerification;
+    const matchesCategory =
+      category === '' || supplier.category === category;
+
+    const matchesLocation =
+      location === '' || supplier.location === location;
+
+    return (
+      matchesSearch &&
+      matchesVerification &&
+      matchesCategory &&
+      matchesLocation
+    );
   });
 }
