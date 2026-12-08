@@ -1,11 +1,17 @@
 import { useState } from 'react';
 import { SupplierCard } from './components/SupplierCard';
 import { suppliers } from './data/suppliers';
+import { filterSuppliers } from './utils/filterSuppliers';
 
 export default function App() {
-  const [verifiedOnly, setVerifiedOnly] = useState(false);
-  const visibleSuppliers = suppliers.filter((supplier) => !verifiedOnly || supplier.verified);
-  // TODO (Ticket 1): add search state and filter by name, products and location.
+const [verifiedOnly, setVerifiedOnly] = useState(false);
+const [searchQuery, setSearchQuery] = useState<string>('');
+
+const visibleSuppliers = filterSuppliers(
+  suppliers,
+  searchQuery,
+  verifiedOnly
+);
   // TODO (Ticket 2): add category and location filters.
   // TODO (Ticket 3): manage selected supplier IDs and render a comparison table.
   return (
@@ -15,7 +21,17 @@ export default function App() {
         <section className="hero"><p className="eyebrow">Sourcing workspace / Directory</p><h1>Find the right supplier.</h1><p>Explore supplier capabilities and compare sourcing options with transparent data.</p></section>
         <section className="toolbar" aria-label="Supplier filters">
           <label className="checkbox"><input type="checkbox" checked={verifiedOnly} onChange={(event) => setVerifiedOnly(event.target.checked)} /> Demo verified only</label>
-          {/* TODO: add accessible search and select controls here. */}
+          <label className="search-field">
+          <span>Search suppliers</span>
+          <input
+          type="search"
+          placeholder="Search by name, product or location..."
+          value={searchQuery}
+          onChange={(event) =>
+          setSearchQuery(event.target.value)
+          }
+          />
+          </label>
           <p className="count" aria-live="polite">{visibleSuppliers.length} of {suppliers.length} suppliers</p>
         </section>
         <section className="supplier-grid" aria-label="Supplier results">

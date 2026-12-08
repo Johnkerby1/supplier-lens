@@ -29,3 +29,27 @@ dt { color: #52677a; font-size: .75rem; margin-bottom: 5px; } dd { font-size: .8
 footer { padding: 26px 0; font-size: .8rem; color: #52677a; line-height: 1.5; }
 :focus-visible { outline: 3px solid #137e78; outline-offset: 3px; }
 @media(max-width: 480px) { .wrap { width: calc(100% - 28px); } .count { margin-left: 0; } }
+/* Supplier search */
+.search-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1 1 280px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.search-field input {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1px solid #d7e0e8;
+  border-radius: 8px;
+  background: #f4f7fa;
+  color: #172b41;
+  font: inherit;
+  font-weight: 400;
+}
+
+.search-field input:focus {
+  border-color: #14796d;
+}
