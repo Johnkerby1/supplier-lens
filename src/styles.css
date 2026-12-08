@@ -53,3 +53,51 @@ footer { padding: 26px 0; font-size: .8rem; color: #52677a; line-height: 1.5; }
 .search-field input:focus {
   border-color: #14796d;
 }
+/* Advanced supplier filters */
+.toolbar {
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.filter-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1 1 160px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.filter-field select {
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid #d7e0e8;
+  border-radius: 8px;
+  background: #f4f7fa;
+  color: #172b41;
+  font: inherit;
+  font-weight: 400;
+  cursor: pointer;
+}
+
+.reset-button {
+  padding: 11px 16px;
+  border: 1px solid #14796d;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #14796d;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  align-self: flex-end;
+}
+
+.reset-button:hover {
+  background: #e4f5f1;
+}
+
+.filter-field select:focus-visible,
+.reset-button:focus-visible {
+  outline: 2px solid #14796d;
+  outline-offset: 3px;
+}
