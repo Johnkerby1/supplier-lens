@@ -1,6 +1,13 @@
 
 # SupplierLens
 
+![CI](https://github.com/Johnkerby1/supplier-lens/actions/workflows/ci.yml/badge.svg?branch=main)
+![Deployment](https://github.com/Johnkerby1/supplier-lens/actions/workflows/deploy.yml/badge.svg?branch=main)
+![React](https://img.shields.io/badge/React-18-61DAFB)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6)
+![Tests](https://img.shields.io/badge/Unit%20Tests-29-brightgreen)
+
+
 A responsive supplier discovery and comparison dashboard built with
 React and TypeScript.
 
@@ -8,6 +15,20 @@ SupplierLens allows users to search, filter, and compare suppliers
 using transparent, structured information. The project demonstrates
 modern frontend development, reusable components, type-safe business
 logic, automated testing, and continuous integration.
+
+
+## Live Demonstration
+
+**Live Website:** [Launch SupplierLens](https://johnkerby1.github.io/supplier-lens/)
+
+**Source Code:** [GitHub Repository](https://github.com/Johnkerby1/supplier-lens)
+
+SupplierLens is publicly hosted using GitHub Pages with an
+automated CI/CD pipeline powered by GitHub Actions.
+
+Every update to the main branch triggers automated testing,
+a production build, and deployment.
+
 
 ## Features
 
