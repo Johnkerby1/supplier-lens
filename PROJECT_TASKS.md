@@ -1,46 +1,129 @@
-# Learning roadmap / GitHub issue ideas
 
-Treat each ticket as a separate branch and pull request. The starter is intentionally incomplete. Work through each change yourself and explain why it works. The estimates are flexible.
+# SupplierLens — Development Roadmap
 
-## 1. Search suppliers (2 hours)
-Branch: `feat/supplier-search`
-- Add a controlled input using `useState<string>('')` in `App.tsx`.
-- Extract a pure search/filter function to `src/utils/filterSuppliers.ts`.
-- Search name, product names and location, ignoring case and surrounding spaces.
-- Combine search with the verified-only checkbox.
-- Acceptance: empty query shows all six (unless verified-only is checked); " bearings " returns two; nonsense shows zero and an empty-state message; no guessing or mutating source data.
-- Add Vitest tests for empty, trimmed/case-insensitive, no-result and combined filters.
+## Project Objective
 
-## 2. Category and location filters (2 hours)
-Branch: `feat/category-location-filters`
-- Add labeled selects with an All option; derive choices from demo data.
-- Combine selections with search and verified-only using AND logic.
-- Add a reset button and test combinations. Keep the results count accurate.
+Develop a responsive supplier discovery and comparison dashboard
+using React and TypeScript while applying professional software
+engineering practices.
 
-## 3. Compare suppliers (3–4 hours)
-Branch: `feat/supplier-comparison`
-- Use `useState<string[]>([])` for selected IDs. Pass typed callback props into SupplierCard.
-- Add a toggle button with `aria-pressed` to each card. Support up to three distinct suppliers and removing them.
-- Create `ComparisonTable.tsx` with columns per selected supplier and rows for category, lead time, certification and illustrative price. Keep null values as Unknown.
-- Preserve selections when filters change. Do not rank unlike products by price.
-- Acceptance: no duplicate selections, maximum of three, can remove any selected supplier, empty comparison explains how to start, table handles missing values and narrow screens.
+## Phase 1 — Environment Setup
 
-## 4. Add tests and polish (2–3 hours)
-Branch: `test/directory-and-comparison`
-- Run `npm test` and `npm run build` until green.
-- Add tests for selection limits, duplicate prevention, removal, filter combinations and null formatting.
-- Optional UI tests: install React Testing Library, DOM Testing Library and jsdom; configure Vitest for jsdom. Test keyboard-accessible controls and visible changes.
-- Test at narrow and wide screen sizes and with keyboard only. Add a screenshot to README.
+- [x] Configure Node.js, npm, and Git.
+- [x] Initialize React and TypeScript application.
+- [x] Configure Vite development environment.
+- [x] Resolve initial dependency vulnerabilities.
+- [x] Verify automated tests and production build.
 
-## 5. Publish your own working demo (1–2 hours)
-- Create an empty public `supplier-lens` repo on GitHub. After installing and testing locally, push the starter as your first commit, then implement tickets on branches and merge via PRs after checking CI.
-- When ready, deploy using a static hosting provider such as Vercel (Vite framework; build `npm run build`; output `dist`). Add the live link and a screenshot to README.
-- Describe the work truthfully in your application. Mention that this started from an AI-assisted scaffold and be ready to explain your own contributions.
+## Phase 2 — Version Control and CI
 
-## Optional next version (after the core works)
-- Replace local data with a mock-first API module, then implement a Python FastAPI endpoint with typed validation and tests.
-- Add PostgreSQL, persistence, and migrations only when the API is working.
-- Add English/Spanish translations, Tailwind CSS, and sort controls as separate tickets.
+- [x] Initialize Git repository.
+- [x] Publish project to GitHub.
+- [x] Configure GitHub Actions continuous integration.
+- [x] Establish feature branch workflow.
+- [x] Apply Conventional Commits.
 
-## Interview practice
-Explain props vs state; why IDs are stable keys; how TypeScript represents unknown values; why filtered results are derived rather than duplicated state; how you tested edge cases; and what happens in a GitHub PR when CI fails.
+## Phase 3 — Supplier Search
+
+GitHub Issue: #1
+Pull Request: #2
+
+- [x] Implement dynamic supplier search.
+- [x] Support name, product, category, and location matching.
+- [x] Implement case-insensitive search.
+- [x] Handle empty search results.
+- [x] Maintain compatibility with verification filtering.
+- [x] Add 10 automated unit tests.
+- [x] Pass CI checks and merge into main.
+
+## Phase 4 — Advanced Supplier Filtering
+
+GitHub Issue: #3
+Pull Request: #4
+
+- [x] Generate category and location dropdown options.
+- [x] Implement combined filtering.
+- [x] Add reset filters functionality.
+- [x] Improve responsive filter controls.
+- [x] Add eight automated unit tests.
+- [x] Pass CI checks and merge into main.
+
+## Phase 5 — Supplier Comparison
+
+GitHub Issue: #5
+Pull Request: #6
+
+- [x] Implement supplier selection and removal.
+- [x] Enforce maximum of three selected suppliers.
+- [x] Implement immutable state updates.
+- [x] Create reusable comparison table component.
+- [x] Display seven supplier comparison attributes.
+- [x] Preserve selections when filters change.
+- [x] Handle unknown supplier information.
+- [x] Add eight automated unit tests.
+- [x] Pass CI checks and merge into main.
+
+## Phase 6 — Portfolio Readiness
+
+GitHub Issue: #7
+
+- [x] Complete dependency security audit.
+- [x] Verify all 29 automated unit tests.
+- [x] Verify TypeScript compilation and production build.
+- [x] Verify desktop and mobile layouts.
+- [x] Capture four professional application screenshots.
+- [x] Update README documentation.
+- [x] Document project architecture and limitations.
+- [x] Update development roadmap.
+- [ ] Complete final documentation review.
+- [ ] Pass CI checks and merge into main.
+
+## Phase 7 — Public Deployment
+
+- [ ] Configure GitHub Pages deployment.
+- [ ] Configure Vite production base path.
+- [ ] Create automated deployment workflow.
+- [ ] Verify publicly accessible application.
+- [ ] Add live demonstration link to README.
+- [ ] Verify production website functionality.
+
+## Quality Assurance Summary
+
+| Metric | Result |
+|---|---:|
+| Supplier formatting tests | 3 passed |
+| Search and filtering tests | 18 passed |
+| Comparison selection tests | 8 passed |
+| Total automated unit tests | 29 passed |
+| Reported dependency vulnerabilities | 0 |
+| Merged feature pull requests | 3 |
+| Production build | Successful |
+
+## Future Enhancements
+
+- [ ] Python and FastAPI backend.
+- [ ] PostgreSQL database integration.
+- [ ] Supplier sourcing list uploads.
+- [ ] Internationalization support.
+- [ ] User authentication and permissions.
+- [ ] Automated component and browser testing.
+
+## Development Standards
+
+- Document requirements using GitHub Issues.
+- Develop changes on dedicated branches.
+- Use meaningful Conventional Commit messages.
+- Test changes before submitting pull requests.
+- Review code and verify CI before merging.
+- Maintain accurate documentation.
+- Never fabricate missing supplier information.
+
+## Project Status
+
+Core frontend functionality is implemented and verified.
+
+Portfolio documentation is being finalized.
+Public deployment is the next milestone.
+
+SupplierLens is an independent educational project
+using fictional supplier data.

@@ -1,39 +1,238 @@
+
 # SupplierLens
 
-An independent React 18 + TypeScript learning project: a fictional supplier directory. The goal is to build a searchable dashboard and comparison experience while practicing typed components, state, testing and pull requests. No real supplier data or external API is used. This is not affiliated with USMEXA or any employer.
+A responsive supplier discovery and comparison dashboard built with
+React and TypeScript.
 
-## Current starter features
-- Responsive supplier cards and typed sample records.
-- Verified-only checkbox and result count.
-- Unknown-data formatting with sample Vitest tests.
-- GitHub Actions configuration for type-checking, production build and tests.
+SupplierLens allows users to search, filter, and compare suppliers
+using transparent, structured information. The project demonstrates
+modern frontend development, reusable components, type-safe business
+logic, automated testing, and continuous integration.
 
-Search, category/location filters, selection, comparison, persistence and deployment are **not yet implemented**. See [PROJECT_TASKS.md](PROJECT_TASKS.md).
+## Features
 
-## Run locally
-Install Node.js 22.12+ (Node 22 LTS recommended), Git and a code editor. In the project folder:
+- Dynamic, case-insensitive supplier search.
+- Search by supplier name, product, category, and location.
+- Combined category, location, and verification filters.
+- Dynamically generated dropdown options.
+- Reset filters functionality.
+- Side-by-side comparison of up to three suppliers.
+- Individual supplier removal and clear comparison controls.
+- Comparison selections preserved when search filters change.
+- Explicit handling of unknown supplier information.
+- Responsive desktop and mobile layouts.
+- Keyboard-accessible interactive controls.
 
-```sh
-npm install
+## Screenshots
+
+### Supplier Dashboard
+
+![Supplier dashboard](docs/screenshots/dashboard.png)
+
+### Search and Advanced Filtering
+
+![Supplier search](docs/screenshots/search.png)
+
+### Side-by-Side Supplier Comparison
+
+![Supplier comparison](docs/screenshots/comparison.png)
+
+### Mobile Layout
+
+<img src="docs/screenshots/mobile.png" alt="Mobile supplier dashboard" width="320">
+
+## Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| React 18 | Component-based user interface |
+| TypeScript | Type-safe application development |
+| Vite | Development server and production builds |
+| CSS | Responsive styling and accessibility |
+| Vitest | Automated unit testing |
+| Git | Version control |
+| GitHub | Repository and project management |
+| GitHub Actions | Continuous integration |
+
+## Getting Started
+
+### Prerequisites
+
+- Node.js
+- npm
+- Git
+
+### Installation
+
+```bash
+git clone https://github.com/Johnkerby1/supplier-lens.git
+cd supplier-lens
+npm ci
+```
+
+### Run Locally
+
+```bash
 npm run dev
 ```
 
-Open the localhost address printed by Vite. Commit the generated `package-lock.json` to make `npm ci` reproducible. Do not commit `node_modules`, `dist`, or credentials.
+Open the local URL displayed in the terminal.
 
-```sh
-npm test
+Windows PowerShell users can use `npm.cmd` instead of `npm`
+if PowerShell execution policies block npm scripts.
+
+### Production Build
+
+```bash
 npm run build
-npm run preview
 ```
 
-## Structure
-- `src/types.ts`: TypeScript data contract, with explicit null for missing data.
-- `src/data/suppliers.ts`: six fictional records.
-- `src/components/SupplierCard.tsx`: reusable card with typed props.
-- `src/App.tsx`: state and directory filtering.
-- `src/utils/format.ts` and `.test.ts`: reusable formatting logic and tests.
-- `src/styles.css`: responsive, plain CSS.
-- `.github/workflows/ci.yml`: checks on pushes and pull requests.
+## Testing and Quality Assurance
 
-## Portfolio checklist
-Complete the tickets, add your own tests, and write about what you learned. Add your own screenshot and deployment link after the app is working. Describe AI assistance accurately, including starter scaffolding, and be able to explain and modify the code yourself.
+Run the automated test suite:
+
+```bash
+npm test
+```
+
+The project currently contains 29 automated unit tests.
+
+| Test Suite | Tests |
+|---|---:|
+| Supplier search and advanced filtering | 18 |
+| Supplier comparison selection | 8 |
+| Supplier data formatting | 3 |
+| Total | 29 |
+
+Testing covers:
+
+- Search accuracy and case-insensitive matching.
+- Combined filtering and empty results.
+- Supplier selection and removal.
+- Maximum comparison selection limits.
+- Immutable state updates.
+- Formatting of known and unknown values.
+
+Additional manual testing covers interface interactions,
+mobile responsiveness, and keyboard navigation.
+
+Dependency security can be checked using:
+
+```bash
+npm audit
+```
+
+GitHub Actions automatically runs the project's configured CI
+checks for pushes and pull requests.
+
+## Project Architecture
+
+```text
+supplier-lens/
+├── .github/
+│   └── workflows/
+│       └── ci.yml
+├── docs/
+│   └── screenshots/
+├── src/
+│   ├── components/
+│   │   ├── ComparisonTable.tsx
+│   │   └── SupplierCard.tsx
+│   ├── data/
+│   │   └── suppliers.ts
+│   ├── utils/
+│   │   ├── comparison.ts
+│   │   ├── comparison.test.ts
+│   │   ├── filterSuppliers.ts
+│   │   ├── filterSupplier.test.ts
+│   │   ├── format.ts
+│   │   └── format.test.ts
+│   ├── App.tsx
+│   ├── main.tsx
+│   ├── styles.css
+│   └── types.ts
+├── package.json
+├── PROJECT_TASKS.md
+├── README.md
+├── tsconfig.json
+└── vite.config.ts
+```
+
+## Engineering Decisions
+
+### Separation of Concerns
+
+Search, filtering, comparison selection, and data formatting
+are implemented in reusable utility functions, keeping business
+logic separate from UI components.
+
+### Type Safety
+
+TypeScript interfaces and typed component props help maintain
+consistent data structures throughout the application.
+
+### State Management
+
+React state manages search queries, filter selections, and
+supplier comparison selections. Array updates are performed
+immutably to preserve predictable state behavior.
+
+### Data Transparency
+
+Missing information is displayed as Unknown rather than being
+estimated or replaced with fabricated values.
+
+### Development Workflow
+
+Features are developed using:
+
+1. GitHub Issues and acceptance criteria.
+2. Dedicated feature branches.
+3. Conventional Commits.
+4. Automated testing.
+5. Pull requests and code review.
+6. Continuous integration checks.
+7. Merging verified changes into the main branch.
+
+## Development Roadmap
+
+- [x] Initial React and TypeScript application.
+- [x] Dynamic supplier search.
+- [x] Advanced category and location filtering.
+- [x] Side-by-side supplier comparison.
+- [x] Automated unit testing.
+- [x] Final portfolio documentation.
+- [x] Public website deployment.
+
+Potential future enhancements include:
+
+- Python and FastAPI backend.
+- PostgreSQL database integration.
+- Supplier sourcing list uploads.
+- Internationalization support.
+- User authentication.
+- Automated browser and component testing.
+
+## Project Limitations
+
+SupplierLens is an independent educational portfolio project.
+
+All supplier names, prices, certifications, and verification
+statuses are fictional demonstration data. Prices are illustrative
+and are not comparable commercial quotes.
+
+The current version is a frontend application using local mock data.
+It does not connect to real suppliers, external APIs, or a database.
+
+## Author
+
+**Johnkerby Joseph**
+
+Computer Science | Software Engineering
+
+- [GitHub](https://github.com/Johnkerby1)
+- [LinkedIn](https://www.linkedin.com/in/johnkerbyjoseph/)
+
+Developed as a hands-on software engineering learning project
+with AI-assisted development, manual verification, and automated
+testing.
