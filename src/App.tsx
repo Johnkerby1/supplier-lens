@@ -75,6 +75,7 @@ export default function App() {
           <label className="checkbox">
             <input
               type="checkbox"
+              name="verifiedOnly"
               checked={verifiedOnly}
               onChange={(event) => setVerifiedOnly(event.target.checked)}
             />{" "}
